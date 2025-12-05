@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayank Waghmare - Software Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        /* Header/Navigation */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .cta {
+            display: inline-flex;
+            gap: 1rem;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #2d3748;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #4a5568;
+            margin-bottom: 1rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: #f0f4ff;
+            color: #667eea;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Experience Section */
+        .experience-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .experience-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            position: relative;
+            border-left: 4px solid #667eea;
+        }
+
+        .experience-header {
+            margin-bottom: 1rem;
+        }
+
+        .experience-title {
+            font-size: 1.4rem;
+            color: #2d3748;
+            font-weight: 700;
+        }
+
+        .experience-company {
+            color: #667eea;
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+            font-weight: 600;
+        }
+
+        .experience-date {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        .experience-description ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .experience-description li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #4a5568;
+        }
+
+        .experience-description li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        /* Education Section */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .education-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-top: 4px solid #667eea;
+        }
+
+        .education-card h3 {
+            color: #2d3748;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .school {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .date {
+            color: #718096;
+        }
+
+        /* Certifications */
+        .cert-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .cert-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .cert-item:hover {
+            transform: translateX(5px);
+        }
+
+        .cert-icon {
+            font-size: 2rem;
+        }
+
+        .cert-name {
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            text-align: center;
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #4a5568;
+        }
+
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">MW</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Mayank Waghmare</h1>
+        <p class="tagline">Programming Analyst | Software Engineer | System Optimization Expert</p>
+        <div class="cta">
+            <a href="#contact" class="btn btn-primary">Get In Touch</a>
+            <a href="https://www.linkedin.com/in/mayank-waghmare-3a67a8145" target="_blank" class="btn btn-secondary">LinkedIn</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <div class="container">
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>
+                    I'm a results-driven Programming Analyst with over 3 years of experience in software development, 
+                    system optimization, and performance enhancement. I specialize in transforming legacy codebases 
+                    into high-performing, efficient systems.
+                </p>
+                <p>
+                    With a Master's degree in Computer Science from the University of Michigan-Dearborn, I combine 
+                    academic knowledge with hands-on industry experience. My track record includes improving system 
+                    performance by 40% and reducing downtime by 30% through strategic refactoring and optimization.
+                </p>
+                <p>
+                    I'm passionate about solving complex technical challenges and building scalable solutions that 
+                    drive business value. Whether it's reverse engineering legacy systems or implementing modern 
+                    CI/CD pipelines, I bring dedication and expertise to every project.
+                </p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">C#</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">HTML/CSS</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Frameworks & Technologies</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">.NET</span>
+                        <span class="skill-tag">MVC</span>
+                        <span class="skill-tag">Spring</span>
+                        <span class="skill-tag">RESTful APIs</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Databases</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">SQL Server</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">Stored Procedures</span>
+                        <span class="skill-tag">Query Optimization</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Tools & Practices</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">CI/CD</span>
+                        <span class="skill-tag">Automated Deployment</span>
+                        <span class="skill-tag">Reverse Engineering</span>
+                        <span class="skill-tag">Agile</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Specializations</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Performance Optimization</span>
+                        <span class="skill-tag">System Architecture</span>
+                        <span class="skill-tag">Data Analytics</span>
+                        <span class="skill-tag">Code Refactoring</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <h2>Professional Experience</h2>
+            <div class="experience-timeline">
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Programming Analyst</div>
+                        <div class="experience-company">Y&L Consulting, Inc.</div>
+                        <div class="experience-date">August 2024 - September 2025 | Nagpur, Maharashtra, India</div>
+                    </div>
+                    <div class="experience-description">
+                        <ul>
+                            <li>Revamped legacy Java codebase through comprehensive reverse engineering, enhancing system performance by <strong>40%</strong> and reducing bug occurrences by <strong>25%</strong></li>
+                            <li>Collaborated with cross-functional teams achieving <strong>30% reduction in system downtime</strong> and <strong>20% improvement in overall efficiency</strong></li>
+                            <li>Managed 20+ critical operational tasks and provided on-demand support for tenant applications</li>
+                            <li>Developed MVC-based automation scripts, streamlining CI/CD pipeline and reducing manual intervention by 50%</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Programming Analyst</div>
+                        <div class="experience-company">Sheridan Saline Inc.</div>
+                        <div class="experience-date">March 2023 - April 2024 | Saline, Michigan, United States</div>
+                    </div>
+                    <div class="experience-description">
+                        <ul>
+                            <li>Modernized legacy C# codebase improving system performance by <strong>40%</strong> and reducing bugs by <strong>25%</strong></li>
+                            <li>Engineered data integration solutions supporting third-party APIs for seamless data transfer across multiple systems</li>
+                            <li>Optimized C#/.NET applications achieving <strong>30% decrease in downtime</strong> and <strong>20% efficiency gains</strong></li>
+                            <li>Designed complex SQL queries and stored procedures, improving database query performance by 35%</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Programming Analyst</div>
+                        <div class="experience-company">McNaughton & Gunn, Inc.</div>
+                        <div class="experience-date">August 2022 - March 2023 | Saline, Michigan, United States</div>
+                    </div>
+                    <div class="experience-description">
+                        <ul>
+                            <li>Contributed to enterprise software development projects focusing on code quality and system reliability</li>
+                            <li>Implemented best practices for software development lifecycle ensuring maintainable solutions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Graduate Teaching Assistant</div>
+                        <div class="experience-company">University of Michigan-Dearborn</div>
+                        <div class="experience-date">November 2022 - December 2022 | Dearborn, Michigan, United States</div>
+                    </div>
+                    <div class="experience-description">
+                        <ul>
+                            <li>Assisted in teaching computer science courses and mentored students in programming concepts</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">PHP Developer</div>
+                        <div class="experience-company">CodeWizards Technologies PVT. Ltd</div>
+                        <div class="experience-date">July 2018 - August 2018 | Nagpur, Maharashtra, India</div>
+                    </div>
+                    <div class="experience-description">
+                        <ul>
+                            <li>Developed back-end PHP modules and optimized database portals with efficient data management</li>
+                            <li>Created responsive web interfaces using HTML and CSS</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education">
+            <h2>Education</h2>
+            <div class="education-grid">
+                <div class="education-card">
+                    <h3>Master of Engineering (MEng)</h3>
+                    <p class="school">University of Michigan-Dearborn</p>
+                    <p><strong>Computer and Information Sciences</strong></p>
+                    <p class="date">2021 - 2023</p>
+                </div>
+                <div class="education-card">
+                    <h3>Bachelor of Engineering (BE)</h3>
+                    <p class="school">Rajiv Gandhi College of Engineering and Research</p>
+                    <p><strong>Computer Science</strong></p>
+                    <p class="date">2015 - 2019</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications">
+            <h2>Certifications</h2>
+            <div class="cert-list">
+                <div class="cert-item">
+                    <div class="cert-icon">🎓</div>
+                    <div class="cert-name">Tata - GenAI Powered Data Analytics</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">📊</div>
+                    <div class="cert-name">Deloitte Australia - Data Analytics</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">🔬</div>
+                    <div class="cert-name">Commonwealth Bank - Data Science</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">🐍</div>
+                    <div class="cert-name">Introduction to Programming Using Python</div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-icon">💻</div>
+                    <div class="cert-name">HTML Essential Training</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <div class="contact-content">
+                <p style="font-size: 1.1rem; color: #4a5568; margin-bottom: 2rem;">
+                    I'm always open to discussing new opportunities, collaborations, or just connecting with fellow tech enthusiasts.
+                </p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        📧 <a href="mailto:mayankcw.23@gmail.com">mayankcw.23@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        🔗 <a href="https://www.linkedin.com/in/mayank-waghmare-3a67a8145" target="_blank">LinkedIn</a>
+                    </div>
+                    <div class="contact-item">
+                        📍 Nagpur, Maharashtra, India
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Mayank Waghmare. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation effects
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
